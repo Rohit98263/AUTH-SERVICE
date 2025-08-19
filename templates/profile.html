@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Auth Site{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-person-gear"></i> Profile Settings
+                </h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Update your profile information below.</p>
+                
+                {% include 'partials/_form_errors.html' %}
+                
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <!-- Display email (read-only) -->
+                    {% if form.email_display %}
+                        <div class="mb-3">
+                            <label for="{{ form.email_display.id_for_label }}" class="form-label">
+                                {{ form.email_display.label }}
+                            </label>
+                            {{ form.email_display }}
+                            {% if form.email_display.help_text %}
+                                <div class="form-text">{{ form.email_display.help_text }}</div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.full_name.id_for_label }}" class="form-label">
+                            {{ form.full_name.label }}
+                        </label>
+                        {{ form.full_name }}
+                        {% if form.full_name.help_text %}
+                            <div class="form-text">{{ form.full_name.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-info text-white btn-lg">
+                            <i class="bi bi-check-circle"></i> Update Profile
+                        </button>
+                    </div>
+                </form>
+                
+                <hr class="my-4">
+                
+                <div class="row">
+                    <div class="col-6">
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-arrow-left"></i> Dashboard
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{% url 'password_change' %}" class="btn btn-outline-warning w-100">
+                            <i class="bi bi-key"></i> Change Password
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Account Information Card -->
+        <div class="card mt-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i> Account Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-4"><strong>Email:</strong></div>
+                    <div class="col-sm-8">{{ user.email }}</div>
+                </div>
+                <hr class="my-2">
+                <div class="row">
+                    <div class="col-sm-4"><strong>Full Name:</strong></div>
+                    <div class="col-sm-8">{{ user.full_name|default:"Not set" }}</div>
+                </div>
+                <hr class="my-2">
+                <div class="row">
+                    <div class="col-sm-4"><strong>Member Since:</strong></div>
+                    <div class="col-sm-8">{{ user.date_joined|date:"F j, Y" }}</div>
+                </div>
+                <hr class="my-2">
+                <div class="row">
+                    <div class="col-sm-4"><strong>Last Login:</strong></div>
+                    <div class="col-sm-8">
+                        {% if user.last_login %}
+                            {{ user.last_login|date:"F j, Y g:i A" }}
+                        {% else %}
+                            This is your first login
+                        {% endif %}
+                    </div>
+                </div>
+                <hr class="my-2">
+                <div class="row">
+                    <div class="col-sm-4"><strong>Account Status:</strong></div>
+                    <div class="col-sm-8">
+                        {% if user.is_active %}
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle"></i> Active
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                <i class="bi bi-x-circle"></i> Inactive
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+                <hr class="my-2">
+                <div class="row">
+                    <div class="col-sm-4"><strong>Roles:</strong></div>
+                    <div class="col-sm-8">
+                        {% if user.groups.all %}
+                            {% for group in user.groups.all %}
+                                <span class="badge bg-secondary me-1">
+                                    {{ group.name|title }}
+                                </span>
+                            {% endfor %}
+                        {% else %}
+                            <span class="text-muted">No roles assigned</span>
+                        {% endif %}
+                        {% if user.is_superuser %}
+                            <span class="badge bg-danger ms-1">
+                                <i class="bi bi-shield-fill-exclamation"></i> Superuser
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

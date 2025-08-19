@@ -1,0 +1,24 @@
+{
+    "recommendations": [
+        "ms-python.python",
+        "ms-python.black-formatter",
+        "ms-python.pylint",
+        "ms-python.flake8",
+        "batisteo.vscode-django",
+        "bibhasdn.django-html",
+        "bibhasdn.django-snippets",
+        "wholroyd.jinja",
+        "ms-vscode.vscode-json",
+        "bradlc.vscode-tailwindcss",
+        "formulahendry.auto-rename-tag",
+        "ms-vscode.vscode-typescript-next",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-css-peek",
+        "zignd.html-css-class-completion",
+        "christian-kohler.path-intellisense",
+        "visualstudioexptteam.vscodeintellicode",
+        "ms-python.debugpy",
+        "donjayamanne.python-environment-manager",
+        "ms-toolsai.jupyter"
+    ]
+}

@@ -1,0 +1,57 @@
+[
+    {
+        "key": "ctrl+shift+d r",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Django: Run Server"
+    },
+    {
+        "key": "ctrl+shift+d t",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Django: Test"
+    },
+    {
+        "key": "ctrl+shift+d m",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Django: Migrate"
+    },
+    {
+        "key": "ctrl+shift+d s",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Django: Shell"
+    },
+    {
+        "key": "ctrl+shift+d c",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Django: Collect Static"
+    },
+    {
+        "key": "f12",
+        "command": "editor.action.revealDefinition",
+        "when": "editorHasDefinitionProvider && editorTextFocus"
+    },
+    {
+        "key": "ctrl+f12",
+        "command": "editor.action.goToImplementation",
+        "when": "editorHasImplementationProvider && editorTextFocus"
+    },
+    {
+        "key": "shift+f12",
+        "command": "editor.action.goToReferences",
+        "when": "editorHasReferenceProvider && editorTextFocus"
+    },
+    {
+        "key": "ctrl+shift+f12",
+        "command": "editor.action.findReferences",
+        "when": "editorHasReferenceProvider && editorTextFocus"
+    },
+    {
+        "key": "alt+f12",
+        "command": "editor.action.peekDefinition",
+        "when": "editorHasDefinitionProvider && editorTextFocus"
+    },
+    {
+        "key": "ctrl+alt+f12",
+        "command": "editor.action.peekImplementation",
+        "when": "editorHasImplementationProvider && editorTextFocus"
+    }
+]

@@ -1,0 +1,65 @@
+{
+    "folders": [
+        {
+            "name": "Django Auth Project",
+            "path": "."
+        }
+    ],
+    "settings": {
+        "python.defaultInterpreterPath": "./venv/bin/python",
+        "python.terminal.activateEnvironment": true,
+        // File explorer settings
+        "explorer.fileNesting.enabled": true,
+        "explorer.fileNesting.expand": false,
+        "explorer.fileNesting.patterns": {
+            "*.py": "${capture}.pyc",
+            "manage.py": "requirements.txt, setup.py, .env.example, env.example",
+            "models.py": "admin.py, apps.py, tests.py, forms.py, urls.py, views.py",
+            "settings.py": "wsgi.py, asgi.py, urls.py",
+            "*.html": "${capture}.css, ${capture}.js"
+        },
+        // Django specific file associations
+        "files.associations": {
+            "**/templates/**/*.html": "django-html",
+            "**/templates/**/*.txt": "django-txt",
+            "*.py": "python"
+        },
+        // Search and indexing
+        "search.useIgnoreFiles": true,
+        "search.exclude": {
+            "**/venv": true,
+            "**/__pycache__": true,
+            "**/*.pyc": true,
+            "**/migrations/*.py": false,
+            "**/node_modules": true,
+            "**/.git": true
+        },
+        // Language specific overrides
+        "[python]": {
+            "editor.rulers": [
+                79,
+                120
+            ],
+            "editor.tabSize": 4,
+            "editor.insertSpaces": true
+        },
+        "[django-html]": {
+            "editor.tabSize": 2,
+            "editor.insertSpaces": true,
+            "editor.quickSuggestions": {
+                "other": true,
+                "comments": true,
+                "strings": true
+            }
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.python",
+            "ms-python.black-formatter",
+            "batisteo.vscode-django",
+            "bibhasdn.django-html",
+            "ms-python.pylint"
+        ]
+    }
+}
